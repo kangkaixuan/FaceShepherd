@@ -15,7 +15,7 @@ We provide in-depth analyses of the training curves and detection metrics to ens
 To provide a comprehensive evaluation beyond Accuracy, we report standard biometric presentation attack detection metrics on the full test set (e.g., 53,272 images).
 
 **DET Curve Analysis:**
-<img width="1620" height="1380" alt="det" src="https://github.com/user-attachments/assets/beb99af6-2ad1-4536-a80c-d13cbdde0031" />
+<img width="1620" height="1380" alt="det" src="https://github.com/user-attachments/assets/3d8ed37f-1875-48fa-a6bb-9dbdb7d0c61b" />
 <img width="1620" height="1380" alt="roc" src="https://github.com/user-attachments/assets/453a9318-d482-48ca-8e5d-d6922695f5c2" />
 
 
