@@ -71,7 +71,8 @@ We extract continuous forgery scores $s(x) = z_{\text{fake}} - z_{\text{real}}$ 
 
 ### Reasoning Quality & Hallucination Evaluation
 
-**prompt**
+**Prompt**：
+
  You are a helpful assistant in analyzing vision reasoning problems.
   Instruction: Please examine the provided image attentively and serve as an unbiased
   judge in assessing the quality of the response from an AI assistant regarding the
