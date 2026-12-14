@@ -71,7 +71,7 @@ We extract continuous forgery scores $s(x) = z_{\text{fake}} - z_{\text{real}}$ 
 
 ### Reasoning Quality & Hallucination Evaluation
 
-#### Prompt
+### Reasoning Quality Prompt
 
  You are a helpful assistant in analyzing vision reasoning problems.
   Instruction: Please examine the provided image attentively and serve as an unbiased
@@ -83,6 +83,7 @@ We extract continuous forgery scores $s(x) = z_{\text{fake}} - z_{\text{real}}$ 
   creativity, and the granularity of the responses.
   Do not allow the length of the responses to influence your evaluation.
   Do not favor certain names or positions of the assistants. Be as objective as possible.
+  
   **Criteria**:
   Use scores to show the quality of the response. Here is the detailed scoring rubric for
   evaluating the quality of responses from AI assistants:
@@ -91,6 +92,7 @@ We extract continuous forgery scores $s(x) = z_{\text{fake}} - z_{\text{real}}$ 
   Average (3): The response shows superficial analysis of the given image. It lacks depth in creativity and granularity. The reasoning process is not detailed. 
   Good (4): The response is well-aligned with the given image, demonstrating a high degree of preciseness and comprehensiveness. It shows creativity and a nuanced understanding of the topic, with a detailed granularity that enhances the response quality. 
   Excellent (5): The response shows great preciseness, comprehensiveness, creativity, and granularity. It provides an insightful, detailed, and thorough answer, indicating a deep and nuanced understanding of the user’s inquiry. 
+  
   **Hallucination Detection**:
   Separately score how much the reasoning process hallucinates about the image. Hallucination
   here means fabricating forensic evidence: asserting that a specific forgery trace, artifact
