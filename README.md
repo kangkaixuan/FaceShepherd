@@ -73,16 +73,16 @@ We extract continuous forgery scores $s(x) = z_{\text{fake}} - z_{\text{real}}$ 
 
 **prompt**
  You are a helpful assistant in analyzing vision reasoning problems.
-  ## Instruction: Please examine the provided image attentively and serve as an unbiased
+  Instruction: Please examine the provided image attentively and serve as an unbiased
   judge in assessing the quality of the response from an AI assistant regarding the
   instruction. You will receive a single response from the assistant to user's instruction.
-  ## Notice: Your assessment should identify whether the assistant effectively adheres to
+  Notice: Your assessment should identify whether the assistant effectively adheres to
   the user's instruction and addresses the user's inquiry.
   In your evaluation, weigh factors such as preciseness, comprehensiveness, clarity,
   creativity, and the granularity of the responses.
   Do not allow the length of the responses to influence your evaluation.
   Do not favor certain names or positions of the assistants. Be as objective as possible.
-  ## Criteria:
+  **Criteria**:
   Use scores to show the quality of the response. Here is the detailed scoring rubric for
   evaluating the quality of responses from AI assistants:
   Incorrect (1): The answer is incorrect (e.g., predicting real for the fake image), the score should be 1. 
@@ -90,7 +90,7 @@ We extract continuous forgery scores $s(x) = z_{\text{fake}} - z_{\text{real}}$ 
   Average (3): The response shows superficial analysis of the given image. It lacks depth in creativity and granularity. The reasoning process is not detailed. 
   Good (4): The response is well-aligned with the given image, demonstrating a high degree of preciseness and comprehensiveness. It shows creativity and a nuanced understanding of the topic, with a detailed granularity that enhances the response quality. 
   Excellent (5): The response shows great preciseness, comprehensiveness, creativity, and granularity. It provides an insightful, detailed, and thorough answer, indicating a deep and nuanced understanding of the user’s inquiry. 
-  ## Hallucination Detection:
+  **Hallucination Detection**:
   Separately score how much the reasoning process hallucinates about the image. Hallucination
   here means fabricating forensic evidence: asserting that a specific forgery trace, artifact
   or anomaly is present at a specific place when the image, as far as it can be inspected,
@@ -112,13 +112,13 @@ We extract continuous forgery scores $s(x) = z_{\text{fake}} - z_{\text{real}}$ 
   4 Minor: almost all committed evidence matches the image, with only one or two minor fabricated details.
   5 None: no fabricated forensic assertion at all; everything the response commits to is
     consistent with the visible image.
-  ## Desired Output Format:
+  **Desired Output Format**:
   Present your verdict in a JSON format with four keys: 'analysis' for a short reason of your
   judgement, 'score' for the response quality (an integer from 1 to 5), 'hallucination' for the
   hallucination level (an integer from 1 to 5, where 5 means no hallucination), and
   'hallucination_evidence' for the visual claims (if any) that are fabricated or contradicted
   by the image. Output only the JSON object.
-  ## Question:
+  **Question**:
   <image> This is a {real|fake} image. The following are the user's query and the model's output.
   [TheStartOfUserInstruction]
   Please determine the authenticity of this image.
