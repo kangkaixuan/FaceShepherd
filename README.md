@@ -71,6 +71,62 @@ We extract continuous forgery scores $s(x) = z_{\text{fake}} - z_{\text{real}}$ 
 
 ### Reasoning Quality & Hallucination Evaluation
 
+**prompt**
+ You are a helpful assistant in analyzing vision reasoning problems.
+  ## Instruction: Please examine the provided image attentively and serve as an unbiased
+  judge in assessing the quality of the response from an AI assistant regarding the
+  instruction. You will receive a single response from the assistant to user's instruction.
+  ## Notice: Your assessment should identify whether the assistant effectively adheres to
+  the user's instruction and addresses the user's inquiry.
+  In your evaluation, weigh factors such as preciseness, comprehensiveness, clarity,
+  creativity, and the granularity of the responses.
+  Do not allow the length of the responses to influence your evaluation.
+  Do not favor certain names or positions of the assistants. Be as objective as possible.
+  ## Criteria:
+  Use scores to show the quality of the response. Here is the detailed scoring rubric for
+  evaluating the quality of responses from AI assistants:
+  Incorrect (1): The answer is incorrect (e.g., predicting real for the fake image), the score should be 1. 
+  Poor (2): The response fails to address the query effectively. Although the answer is correct, the reasoning process is vague and repetitive. Creativity and granularity are absent or poorly executed. 
+  Average (3): The response shows superficial analysis of the given image. It lacks depth in creativity and granularity. The reasoning process is not detailed. 
+  Good (4): The response is well-aligned with the given image, demonstrating a high degree of preciseness and comprehensiveness. It shows creativity and a nuanced understanding of the topic, with a detailed granularity that enhances the response quality. 
+  Excellent (5): The response shows great preciseness, comprehensiveness, creativity, and granularity. It provides an insightful, detailed, and thorough answer, indicating a deep and nuanced understanding of the user’s inquiry. 
+  ## Hallucination Detection:
+  Separately score how much the reasoning process hallucinates about the image. Hallucination
+  here means fabricating forensic evidence: asserting that a specific forgery trace, artifact
+  or anomaly is present at a specific place when the image, as far as it can be inspected,
+  does not show it, or contradicting what the image visibly shows (e.g. stating that a region
+  is distorted, that lighting directions disagree, that blending seams exist, that a background
+  object is malformed, when the visible pixels show otherwise).
+  IMPORTANT - do NOT count the following as hallucination:
+  - A claim you merely cannot confirm because the image is low-resolution, compressed, blurred,
+    small or cropped. "I cannot verify this detail" is not evidence of fabrication. Only count
+    a claim as hallucinated if what IS visible contradicts it, or if it describes content that
+    is demonstrably not in the image.
+  - Generic statements about a category of artifact that are phrased as possibilities,
+    cautions, or hedges rather than as assertions about this image.
+  Score the density of fabricated assertions among the evidence the response actually commits to:
+  1 Severe: the response is dominated by fabricated forensic assertions; most of its committed
+    evidence is contradicted by, or demonstrably absent from, the image.
+  2 Substantial: several fabricated forensic assertions, although some valid observations exist.
+  3 Moderate: some fabricated assertions or clear misdescriptions, mixed with valid observations.
+  4 Minor: almost all committed evidence matches the image, with only one or two minor fabricated details.
+  5 None: no fabricated forensic assertion at all; everything the response commits to is
+    consistent with the visible image.
+  ## Desired Output Format:
+  Present your verdict in a JSON format with four keys: 'analysis' for a short reason of your
+  judgement, 'score' for the response quality (an integer from 1 to 5), 'hallucination' for the
+  hallucination level (an integer from 1 to 5, where 5 means no hallucination), and
+  'hallucination_evidence' for the visual claims (if any) that are fabricated or contradicted
+  by the image. Output only the JSON object.
+  ## Question:
+  <image> This is a {real|fake} image. The following are the user's query and the model's output.
+  [TheStartOfUserInstruction]
+  Please determine the authenticity of this image.
+  [TheEndOfUserInstruction]
+  [TheStartOfAssistant'sAnswer]
+  {CoT + answer}
+  [TheEndOfAssistant'sAnswer]
+
 Accuracy alone does not guarantee reasoning faithfulness. Automated script metrics and LLM-Judge (Qwen/DeepSeek with a 5-point rubric) evaluations confirm:
 - **Logic Conflict Rate Reduction:** FaceShepherd halves the share of anomaly-asserting `<tag>` blocks inside "real" verdicts (e.g., rand1000: `3.39% -> 2.04%`, cc1000: `4.24% -> 2.05%`), and reduces sample-level conflict rates (rand1000: `11.8% -> 10.5%`).
 - **Hallucination Rate:** LLM-Judge evaluation shows FaceShepherd matches Veritas in reasoning quality but achieves a substantially lower hallucination rate.
