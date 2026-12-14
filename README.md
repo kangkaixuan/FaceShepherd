@@ -20,7 +20,22 @@ To provide a comprehensive evaluation beyond Accuracy, we report standard biomet
 
 
 - **DET Curve & EER:** As shown in the DET plot, FaceShepherd achieves the lowest **EER of 0.1124**, outperforming both the SFT baseline (0.1413) and Veritas (0.1311). The curve clearly shifts toward the bottom-left corner, demonstrating superior overall separability between real and fake images.
-- **APCER vs. BPCER Trade-off:** While FaceShepherd achieves the lowest **ACER (0.1073)** and **APCER (0.0726)**, it incurs a slightly higher BPCER (0.1419). In forensic settings, missing a forged face (APCER) poses a much higher security risk than falsely flagging a genuine one (BPCER). Our method successfully biases the model toward this desirable, security-first trade-off.
+- **APCER vs. BPCER Trade-off:** While FaceShepherd achieves the lowest### ROC & DET Evaluation (Full 53,272-Image HydraFake Benchmark)
+
+We extract continuous forgery scores $s(x) = z_{\text{fake}} - z_{\text{real}}$ from the `<answer>` token logits across all 23 HydraFake evaluation subsets (53,272 images) and report both **micro** (pooled) and **macro** (23-dataset unweighted average) ROC and DET results:
+
+| Method | Micro AUC ↑ | Micro EER ↓ | Macro EER ↓ |
+| :--- | :---: | :---: | :---: |
+| SFT (ours) | 0.8776 | 0.1198 | 0.1413 |
+| Veritas | 0.9016 | **0.1115** | 0.1311 |
+| **FaceShepherd** | **0.9272** | 0.1205 | **0.1124** |
+
+**Key Observations:**
+1. **Superior Overall Separability (AUC & Macro EER):** FaceShepherd achieves the highest pooled ROC **AUC (`0.9272`)**, outperforming Veritas (`0.9016`, **+0.0256**) and SFT (`0.8776`, **+0.0496**). Under the **macro** protocol (weighting all 23 benchmarks equally, consistent with Table I), FaceShepherd attains the lowest **EER (`0.1124`)**, reducing EER by **14.3%** relative to Veritas (`0.1311`) and **20.5%** relative to SFT (`0.1413`).
+2. **Operating-Point Shift vs. Intrinsic Capability:** On the pooled micro curves, the sharp elbow around `BPCER ≈ 0.11–0.14` corresponds to the default zero-threshold (`<answer>` discrete verdict) boundary. While Veritas's elbow sits near the equal-error diagonal (`micro EER = 0.1115`), FaceShepherd's process-reward training shifts its default operating point slightly toward high attack recall (`APCER = 0.0726`, `BPCER = 0.1419`), causing the diagonal to intersect its steeper pre-elbow slope (`micro EER = 0.1205`) despite a much larger overall AUC.
+3. **Stronger Performance in Both Practical Regimes (DET Curve):**
+   - **High-Security / Low-APCER Regime (`BPCER ≥ 12%`):** Once past `BPCER ≈ 12%`, FaceShepherd drops sharply (`APCER` falls to **~6–7%** around `BPCER = 14%` vs. **~10%** for Veritas) and consistently dominates both baselines across the remainder of the DET curve.
+   - **Strict Low-FPR Regime (`BPCER < 8%`):** On the pooled micro curve, FaceShepherd also achieves lower `APCER` (higher `TPR`) than both Veritas and SFT at tight false-positive budgets (`FPR < 0.08`). **ACER (0.1073)** and **APCER (0.0726)**, it incurs a slightly higher BPCER (0.1419). In forensic settings, missing a forged face (APCER) poses a much higher security risk than falsely flagging a genuine one (BPCER). Our method successfully biases the model toward this desirable, security-first trade-off.
 
 ### 2. Completion Length & Reasoning Coverage
 **Completion Length Curve Analysis:**
