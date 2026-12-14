@@ -69,8 +69,6 @@ We extract continuous forgery scores $s(x) = z_{\text{fake}} - z_{\text{real}}$ 
 | **Anomaly in "real" tags (rand1000)** | 3.39% | **2.04%** | `R_logic` + `R_hallu` penalize self-contradictions. |
 | **Cross-Forgery Accuracy** | - | **93.2%** | *Removing `R_forensic` drops accuracy by 4.2%.* |
 
-### Reasoning Quality & Hallucination Evaluation
-
 ### Reasoning Quality Prompt
 
  You are a helpful assistant in analyzing vision reasoning problems.
@@ -129,6 +127,8 @@ We extract continuous forgery scores $s(x) = z_{\text{fake}} - z_{\text{real}}$ 
   [TheStartOfAssistant'sAnswer]
   {CoT + answer}
   [TheEndOfAssistant'sAnswer]
+
+### Reasoning Quality & Hallucination Evaluation
 
 Accuracy alone does not guarantee reasoning faithfulness. Automated script metrics and LLM-Judge (Qwen/DeepSeek with a 5-point rubric) evaluations confirm:
 - **Logic Conflict Rate Reduction:** FaceShepherd halves the share of anomaly-asserting `<tag>` blocks inside "real" verdicts (e.g., rand1000: `3.39% -> 2.04%`, cc1000: `4.24% -> 2.05%`), and reduces sample-level conflict rates (rand1000: `11.8% -> 10.5%`).
