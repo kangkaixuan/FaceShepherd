@@ -2,9 +2,12 @@
 This repository presents the experimental results and implementation for our paper FaceShepherd: Reinforcing Face Forgery Detection via Attribute-aware Process Rewards. Our work addresses the critical need for interpretable deepfake detection methods while reducing hallucinations through Progress Reward Model.
 
 We propose FaceShepherd, a fine-grained process supervision framework for face forgery detection using MLLMs. The framework comprises two main stages: (i) structured data annotation, which involves wrapping the original CoT with attribute-specific tags (\textit{e.g.},\texttt{<skin>}, \texttt{<hair>},\texttt{<quality>}) to enable structured and interpretable forensic reasoning for Supervised Fine-Tuning (SFT); (ii) semantic decoupling process supervision, where a specialized process reward model independently evaluates each attribute aspect, thereby precisely identifying and correcting reasoning errors that coarse-grained outcome rewards fail to detect.
+
 <img width="475" height="247" alt="image" src="https://github.com/user-attachments/assets/18466d2b-ab4b-47f8-8c2f-639f35d78cf5" />
+
 AttrForensics via Semantic Attribute Auditing (SAA)
 We build AttrForensics from MS-UFAD in three steps: (1) statistical analysis of the dataset to extract all semantic attributes, then keep the top-30 most frequent, forensic-expert-verified attributes that cover >80% of the original attribute distribution (reverse coverage check); (2) InternVL2.5-38B assigns each reasoning sentence to an attribute-level tag using the keyword lexicon, wrapping matched content in XML-style tags (e.g., <skin>) and unmatched content in <general>; (3) the resulting structured CoT is used for SFT cold-start of InternVL3-8B (π_base) so the model learns the tag schema before GRPO.
+
 <img width="988" height="464" alt="image" src="https://github.com/user-attachments/assets/382da319-397a-4c57-a78c-594c68a90a8b" />
 
 ## 📈 Experimental Analysis & Training Dynamics
